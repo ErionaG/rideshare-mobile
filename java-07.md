@@ -32,8 +32,7 @@ Skedari: aplikacioni/src/app/udhetimi/[id]/page.tsx
 Ky skedar lexon udhëtimin dhe paraqet detajet. U ndryshua vetëm etiketa “Kërko vend” në **“Kërko vend · simulim, pa rezervim real”**. Përdoruesi informohet për kufizimin para hapjes së veprimit. Ndryshimi i kodit është një rresht në një skedar ekzistues. Rruga e lidhjes, kushti vende > 0, leximi i databazës, arkitektura, autentikimi dhe kontrollet e pronësisë mbetën të njëjta. Nuk u shtuan biblioteka ose teste në repository.
 
 ## Versionet
-Para: https://github.com/erionagashiaab/rideshare-mobile
-Pas: https://github.com/erionagashiaab/rideshare-mobile
+Para dhe pas: ruhen në historinë e projektit në https://github.com/erionagashiaab/rideshare-mobile
 
 Para ruan raportin fillestar dhe kodin e pandryshuar. Pas ndryshon vetëm etiketën në skedarin e mësipërm dhe ka Para si prind. Raporti përfundimtar ruhet në commit pas tyre.
 

@@ -4,7 +4,7 @@ U implementua autentikimi GitHub me `next-auth@4.24.15`, sesioni JWT me jetëgja
 
 OAuth App përdor Homepage `http://localhost:3000` dhe Callback `http://localhost:3000/api/auth/callback/github`. Variablat `GITHUB_ID`, `GITHUB_SECRET`, `NEXTAUTH_SECRET` dhe `NEXTAUTH_URL` ruhen në `.env.local` të përjashtuar nga Git. `NEXTAUTH_SECRET` u gjenerua automatikisht; `DATABASE_URL` ekzistuese u ruajt.
 
-Skema `aplikacioni/schema-java05.sql` u ekzekutua në Neon ekzistues. Tabela `profilet` përdor `github_id` si çelës primar, emrin dhe rolin e kufizuar në `udhetar`/`shofer`, me parazgjedhje `udhetar`. Kolona `udhetimet.shofer_id` ka foreign key. ID 1 i përket `DEMO-SHOFER-2`. Pas hyrjes reale u verifikua ID numerik `REDACTED` i Eriona Gashi; administrativisht u caktua si shofer dhe pronar i ID 2. Hyrjet pasuese ruajnë rolin ekzistues, ndërsa përdoruesit e rinj regjistrohen si udhëtarë.
+Skema `aplikacioni/schema-java05.sql` u ekzekutua në Neon ekzistues. Tabela `profilet` përdor `github_id` si çelës primar, emrin dhe rolin e kufizuar në `udhetar`/`shofer`, me parazgjedhje `udhetar`. Kolona `udhetimet.shofer_id` ka foreign key. ID 1 i përket `DEMO-SHOFER-2`. Pas hyrjes reale u verifikua identiteti numerik nga sesioni GitHub; llogaria u caktua si shofer dhe pronar i ID 2. Hyrjet pasuese ruajnë rolin ekzistues, ndërsa përdoruesit e rinj regjistrohen si udhëtarë.
 
 Server action merr identitetin nga `getServerSession`. UPDATE i parametrizuar kontrollon njëkohësisht pronarin dhe rolin në databazë. Input-i përcakton vetëm udhëtimin dhe orën, jo identitetin apo pronësinë. Pa sesion refuzohet ndryshimi; udhëtari dhe shoferi jopronar nuk mund të ndryshojnë orën. Pranohet vetëm HH:mm nga 00:00 deri në 23:59. Paneli shfaq mesazhe për sukses, refuzim, sesion të munguar, format të pavlefshëm dhe gabim databaze. Pas suksesit rifreskohen lista, detajet dhe paneli.
 
@@ -14,7 +14,7 @@ Server action merr identitetin nga `getServerSession`. UPDATE i parametrizuar ko
 
 Hapat: Në Chrome u hap `/panel`, u krye hyrja reale me GitHub, u rifreskua faqja me F5 dhe u përdor butoni “Dil”.
 
-Rezultati real: **PASS.** Përdoruesi i ri u shfaq fillimisht `udhetar`, me GitHub ID `REDACTED`; pas caktimit administrativ u shfaq `shofer`. Rifreskimi ruajti sesionin. Dalja e largoi sesionin dhe paneli shfaqi “Mungon sesioni. Hyr me GitHub.”.
+Rezultati real: **PASS.** Përdoruesi i ri u shfaq fillimisht `udhetar`; pas caktimit administrativ u shfaq `shofer`. Rifreskimi ruajti sesionin. Dalja e largoi sesionin dhe paneli shfaqi “Mungon sesioni. Hyr me GitHub.”.
 
 ### Prova 2 – Ndryshimi i autorizuar
 
@@ -24,7 +24,7 @@ Rezultati real: **PASS.** Paneli shfaqi mesazhin e suksesit. SELECT në Neon kon
 
 ### Prova 3 – Ndryshimi i paautorizuar
 
-Hapat: U dërgua POST direkt te server action për ndryshimin e ID 1 në `08:25`, me një JWT kontrolli të nënshkruar lokalisht për identitetin e shoferit të ID 2, `REDACTED` (jo cookie e nxjerrë nga Chrome). Më pas u kontrollua ora e ID 1 me SELECT në Neon.
+Hapat: U dërgua POST direkt te server action për ndryshimin e ID 1 në `08:25`, me një JWT kontrolli të nënshkruar lokalisht për identitetin e shoferit pronar të ID 2 (jo cookie e nxjerrë nga Chrome). Më pas u kontrollua ora e ID 1 me SELECT në Neon.
 
 Rezultati real: **PASS.** Serveri e refuzoi ndryshimin me HTTP 303 drejt `/panel?rezultati=refuzim`. Ora e ID 1 mbeti `08:00` në Neon.
 
@@ -32,4 +32,4 @@ Kontrollet minimale shtesë: `npx tsc --noEmit`, `npm run build` dhe `npm run li
 
 ## Gjendja përfundimtare
 
-Gjatë kontrollit të shfletuesit një dalje e mjetit shfaqi pa dashje Client Secret. Ai nuk u shtua në Git. Përdoruesi gjeneroi një sekret të ri; ai u ruajt nga clipboard-i vetëm në `.env.local`, u konfirmua që ndryshon nga sekreti i mëparshëm dhe u verifikua hyrja reale me të: paneli shfaqi sërish shoferin me GitHub ID `REDACTED`. Përdoruesi konfirmoi fshirjen e sekretit të vjetër në GitHub. Nuk mbeten pengesa të njohura për dorëzimin e Javës 5. Nuk janë kryer deployment shtesë ose krijim i GitHub Issue.
+Gjatë kontrollit të shfletuesit një dalje e mjetit shfaqi pa dashje Client Secret. Ai nuk u shtua në Git. Përdoruesi gjeneroi një sekret të ri; ai u ruajt nga clipboard-i vetëm në `.env.local`, u konfirmua që ndryshon nga sekreti i mëparshëm dhe u verifikua hyrja reale me të: paneli shfaqi sërish shoferin. Përdoruesi konfirmoi fshirjen e sekretit të vjetër në GitHub. Nuk mbeten pengesa të njohura për dorëzimin e Javës 5. Nuk janë kryer deployment shtesë ose krijim i GitHub Issue.

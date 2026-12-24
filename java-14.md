@@ -38,7 +38,7 @@ Të dhënat fiktive të provave u pastruan. **Rezultati.** PASS për rrjedhën k
 
 - [README.md](README.md) dokumenton nisjen lokale dhe demonstrimin.
 - [aplikacioni/scripts/test-java12.mjs](aplikacioni/scripts/test-java12.mjs) ekzekuton testet e integrimit përmes API-së reale. [aplikacioni/package.json](aplikacioni/package.json) përmban komandat `dev`, `test` dhe `build`.
-- [Vercel Production](https://rideshare-mobile-sage.vercel.app) ndërton nga repository `erionagashiaab/rideshare-mobile`, dega `main`. Build-i përdor paketën Next.js në `aplikacioni/`.
+- [Vercel Production](https://rideshare-mobile-sage.vercel.app) ndërton paketën Next.js në `aplikacioni/`.
 
 ## Çfarë mbetet për përmirësim
 

@@ -31,7 +31,7 @@
 ## Konfigurimi real
 
 - Neon: projekti ekzistues `rideshare-mobile`, rajoni `aws-eu-central-1`, branch-i primar `production`, databaza `neondb`.
-- Vercel: projekti `rideshare-mobile`, GitHub `erionagashiaab/rideshare-mobile`, production branch `main`, framework Next.js, Root Directory `aplikacioni`, function region `fra1`.
+- Vercel: projekti `rideshare-mobile`, production branch `main`, framework Next.js, Root Directory `aplikacioni`, function region `fra1`. Lidhja ekzistuese Vercel nuk u ndryshua.
 - Production: https://rideshare-mobile-sage.vercel.app
 - `DATABASE_URL`: konfiguruar privatisht për Production dhe Development; jo për Preview.
 - `.env.local`, `.vercel`, `.next` dhe `node_modules`: të injoruara nga Git.
@@ -130,7 +130,7 @@
 # Java 9 — Preferimet dhe ndërfaqja optimiste
 
 - Kërkesa: preferime personale në Neon, pending i dallueshëm nga suksesi, rollback/retry, idempotencë, raport dhe commit/push në main. Pa workflow, skill, subagent ose varësi të reja për këtë detyrë.
-- `F:\Projects\rideshare-mobile` nuk ekziston në mjedis. U përdor kopja ekzistuese në Desktop: remote `erionagashiaab/rideshare-mobile`, main e pastër dhe SHA fillestare identike me remote `4b075f3`.
+- `F:\Projects\rideshare-mobile` nuk ekziston në mjedis. U përdor kopja ekzistuese në Desktop me main të pastër dhe SHA fillestare `4b075f3`.
 - U lexuan faqja zyrtare Java 9, ushtrimet dhe modeli i raportit. U ruajtën NextAuth, klienti Neon, stili dhe funksionet e Javëve 1–8.
 - Migrimi `aplikacioni/schema-java09.sql`: APPLIED; foreign keys reale dhe `UNIQUE(user_id, ride_id)` të verifikuara në PostgreSQL. Nuk u ndryshuan të dhënat ekzistuese të udhëtimeve/profileve.
 - U shtuan leximi/INSERT i parametrizuar, Server Action me identitet nga sesioni dhe komponenti `Preferimi`; faqja dinamike lexon gjendjen personale nga serveri. Pa localStorage/sessionStorage, rezervime ose heqje preferimi.
