@@ -2,11 +2,11 @@
 
 ## Rasti im
 GitHub: erionagashiaab
-Kodi: P7-378
+Kodi: P7-614
 Skenari i zgjedhur (numri dhe titulli, nga Rastet 1–5): Rasti 3 · Klikim apo rezervim.
 ID i udhëtimit në projektin tim: 1.
 
-Të dhënat fiktive të rastit: Gjeneratori zyrtar për erionagashiaab dha Prizren → AAB, 08:00, 1 vend; ora alternative 08:05. U përdor funksioni personalCase nga moduli publik week-07-model.mjs i profesorit. Këto janë vlerat personale P7 dhe nuk janë aplikuar në Neon ose në një fixture lokal. Provat përdorin udhëtime ekzistuese nga aplikacioni, pa krijuar të dhëna të tjera ose infrastrukturë testimi.
+Të dhënat fiktive të rastit: Gjeneratori zyrtar për erionagashiaab dha Gjilan → AAB, 08:10, 3 vende; ora alternative 08:15. U përdor funksioni personalCase nga moduli publik week-07-model.mjs i profesorit. Këto janë vlerat personale P7 dhe nuk janë aplikuar në Neon ose në një fixture lokal. Provat përdorin udhëtime ekzistuese nga aplikacioni, pa krijuar të dhëna të tjera ose infrastrukturë testimi.
 
 Të dhënat reale për ID 1: Prishtinë → AAB, 08:00, 2 vende, Stacioni i autobusëve. Prova me hyrje tjetër përdor ID 3: Lipjan → AAB, 07:45, 0 vende, Qendra e qytetit. Nuk është ndryshuar databaza.
 
@@ -32,7 +32,8 @@ Skedari: aplikacioni/src/app/udhetimi/[id]/page.tsx
 Ky skedar lexon udhëtimin dhe paraqet detajet. U ndryshua vetëm etiketa “Kërko vend” në **“Kërko vend · simulim, pa rezervim real”**. Përdoruesi informohet për kufizimin para hapjes së veprimit. Ndryshimi i kodit është një rresht në një skedar ekzistues. Rruga e lidhjes, kushti vende > 0, leximi i databazës, arkitektura, autentikimi dhe kontrollet e pronësisë mbetën të njëjta. Nuk u shtuan biblioteka ose teste në repository.
 
 ## Versionet
-Para dhe pas: ruhen në historinë e projektit në https://github.com/erionagashiaab/rideshare-mobile
+Para: https://github.com/erionagashiaab/rideshare-mobile/commit/fd4106719a9a55c0068ae27537ac7ecdea6975c3
+Pas: https://github.com/erionagashiaab/rideshare-mobile/commit/5549bb61e1c990187ef205708510bda07dec4ec2
 
 Para ruan raportin fillestar dhe kodin e pandryshuar. Pas ndryshon vetëm etiketën në skedarin e mësipërm dhe ka Para si prind. Raporti përfundimtar ruhet në commit pas tyre.
 
@@ -63,10 +64,10 @@ Vëzhgimi: **PASS (HTTP dhe HTML serveri).** Të dyja faqet kthyen HTTP 200. Det
 ## Ndryshimi i ri
 Hyrja ndryshoi nga ID 1 në ID 3; nuk u ndryshuan të dhëna në Neon. Pritshmëria e asistuar nga AI ishte që rreshti ekzistues me 0 vende ta bllokonte veprimin. HTML-ja reale konfirmoi butonin disabled dhe mesazhin e mungesës së vendeve edhe në rrugën direkte të kërkesës. Rezultati rrjedh nga kushti ekzistues vende > 0, i cili nuk u ndryshua.
 
-**Demonstrimi personal para kolegut nuk është kryer.** Studenti duhet të rishikojë draftin e parashikimit, ta shpjegojë personalisht ndryshimin dhe t'i përsërisë provat me ndërveprim në UI përpara dorëzimit manual. Varianti personal P7-378 është dokumentuar saktë, por nuk është ekzekutuar si fixture lokal ose si rresht në Neon. Nuk pretendohet përputhje e plotë me kërkesën e parashikimit personal pa AI.
+**Demonstrimi personal para kolegut nuk është kryer.** Studenti duhet të rishikojë draftin e parashikimit, ta shpjegojë personalisht ndryshimin dhe t'i përsërisë provat me ndërveprim në UI përpara dorëzimit manual. Varianti personal P7-614 është dokumentuar saktë, por nuk është ekzekutuar si fixture lokal ose si rresht në Neon. Nuk pretendohet përputhje e plotë me kërkesën e parashikimit personal pa AI.
 
 ## Ndihma nga AI
-Codex u përdor për analizën e kodit, leximin e udhëzimeve dhe modelit zyrtar, marrjen e P7-378 nga gjeneratori zyrtar, draftin e parashikimit, mbështetjen në implementimin e korrigjimit, ekzekutimin e provave dhe kontrolleve teknike, shkrimin e raportit dhe komandat Git. Nuk pretendohet punë tërësisht manuale ose verifikim personal nga studenti.
+Codex u përdor për analizën e kodit, leximin e udhëzimeve dhe modelit zyrtar, marrjen e P7-614 nga gjeneratori zyrtar, draftin e parashikimit, mbështetjen në implementimin e korrigjimit, ekzekutimin e provave dhe kontrolleve teknike, shkrimin e raportit dhe komandat Git. Nuk pretendohet punë tërësisht manuale ose verifikim personal nga studenti.
 
 Kontrollet reale pas korrigjimit:
 - npm test: **PASS**, 5 skedarë, 13/13 teste. Edhe gjendja fillestare kishte kaluar 13/13; nuk u shtuan teste të reja në repository.
